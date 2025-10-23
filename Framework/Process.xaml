@@ -1,0 +1,295 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:isactr="http://schemas.uipath.com/workflow/integration-service-activities/isactr" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:njl="clr-namespace:Newtonsoft.Json.Linq;assembly=Newtonsoft.Json" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uiascb="clr-namespace:UiPath.IntegrationService.Activities.SWEntities.CD1C295C65A_v1_sub_chat_sub_completion_Create.Bundle;assembly=CD1C295C65A_v1_sub_c.PjKPw3FtijD1zKirT3L1q2H4" xmlns:upr="clr-namespace:UiPath.Platform.ResourceHandling;assembly=UiPath.Platform" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="io_dt_leftness" Type="InOutArgument(sd:DataTable)" />
+    <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(si:FileInfo)" />
+    <x:Property Name="io_dt_rightness" Type="InOutArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>818.4,454.4</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>ProcessTransaction_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="50">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models.FilterBuilder</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Models</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Helpers.TypeDetailsCustomization</x:String>
+      <x:String>UiPath.IntegrationService.Activities.Runtime.Activities</x:String>
+      <x:String>UiPath.Platform.Activities</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>UiPath.Platform.ResourceHandling</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Web.Activities.JSON.Models</x:String>
+      <x:String>Newtonsoft.Json.Linq</x:String>
+      <x:String>Newtonsoft.Json</x:String>
+      <x:String>System.Dynamic</x:String>
+      <x:String>System.Collections.Specialized</x:String>
+      <x:String>UiPath.Web.Activities</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="80">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Windows.Forms</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.IntegrationService.Activities.Runtime</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>CD1C295C65A_v1_sub_c.PjKPw3FtijD1zKirT3L1q2H4</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Reflection.MetadataLoadContext</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.CodedWorkflows</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>Microsoft.Extensions.DependencyModel</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>Newtonsoft.Json</AssemblyReference>
+      <AssemblyReference>System.Collections.Specialized</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence sap2010:Annotation.AnnotationText="Invoke major steps of the business process, which are usually implemented by multiple subworkflows.&#xA;&#xA;If a BusinessRuleException is thrown, the transaction is skipped. &#xA;If another kind of exception occurs, the current transaction can be retried. " DisplayName="Process" sap:VirtualizedContainerService.HintSize="671,2433" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="x:String" Name="str_analyzeResult" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:LogMessage DisplayName="Log Message Process Start" sap:VirtualizedContainerService.HintSize="488,175" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Info" Message="[&quot;Started Process&quot;]" />
+    <isactr:ConnectorActivity Configuration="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" ConnectionId="15fb96bb-98cd-491d-b4a4-1dd1c295c65a" DisplayName="Image Analysis" sap:VirtualizedContainerService.HintSize="488,424" sap2010:WorkflowViewState.IdRef="ConnectorActivity_2" UiPathActivityTypeId="267d190b-590f-304a-a865-e9d3722fa772">
+      <isactr:ConnectorActivity.FieldObjects>
+        <isactr:FieldObject Name="modelName" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">gpt-4o-2024-11-20</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="prompt" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">이 이미지는 쇼핑몰 제품 이미지로 사용될 가능성이 있습니다. 그 가능성에 따라 '&lt;적합&gt;' 또는 '&lt;불량&gt;'으로 최종 결론을 내려주세요.</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="image_type" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">File</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="_file" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="upr:IResource">[LocalResource.FromPath(in_TransactionItem.ToString)]</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="image_url" Type="FieldArgument" />
+        <isactr:FieldObject Name="topK" Type="FieldArgument" />
+        <isactr:FieldObject Name="topP" Type="FieldArgument" />
+        <isactr:FieldObject Name="top_p" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:Int64">1</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="instruction" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String">당신의 목표는 이미지의 품질을 판별하는 것입니다. 이미지의 초점이 흐릿한지, 조명이나 품질에 문제가 없는지, 중요 객체가 강조되고 있는지 등을 확인하세요</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="max_tokens" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:Int64" />
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="temperature" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:Double">0</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="frequency_penalty" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:Int64">0</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="presence_penalty" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:Int64">0</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="n" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:Int64">1</InArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="_stop" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <InArgument x:TypeArguments="x:String" />
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="out_text" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <OutArgument x:TypeArguments="x:String">[str_analyzeResult]</OutArgument>
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+        <isactr:FieldObject Name="Jit_v1_sub_chat_sub_completion" Type="FieldArgument">
+          <isactr:FieldObject.Value>
+            <OutArgument x:TypeArguments="uiascb:v1_sub_chat_sub_completion_Create" />
+          </isactr:FieldObject.Value>
+        </isactr:FieldObject>
+      </isactr:ConnectorActivity.FieldObjects>
+    </isactr:ConnectorActivity>
+    <If Condition="[str_analyzeResult.Contains(&quot;&lt;적합&gt;&quot;)]" sap:VirtualizedContainerService.HintSize="488,1734" sap2010:WorkflowViewState.IdRef="If_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="486,870" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="str_classifyResult" />
+            <Variable x:TypeArguments="njl:JObject" Name="jsonObj_category" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <isactr:ConnectorActivity Configuration="H4sIAAAAAAAACu1YYW8iNxD9K9Z+hhTS9NqiqtJB7hrU5KCBaz5UUWV2h8XFa29tbwhF/PeOvTbsAoFcW+V6UiSkZT3j2Znn5+fZXUXvGfBE96QwlAlQUWcVjYCqeEYnHEpj1PntvhH1RV6YzcAq+kAziDrRlHGIGtEl0zmnSz/43g+CjhXLDZMCB/sZTYFYf2IkmQApNCRkKhUxMyCxzHIO1pUo+LMAbTDAeJlXnjGSygxUYpP82gVnKcZdlSW8je3cMrXyv588mskFTr4tOJTWW5i6GT5XZtP63VhnLFL3OFYPSdSZUq7BjtxJNZ9yuXj3mCvQ2hXjjSHUr5QXLnpZ+f36ft3YSeOKJfBP0jCq+PQshsWEs5h8vL0+mMstAsxs9M8Py8Cxg/LPBQ0Seyg18xQdKnyWWkbrxiupXkn1b0i12WKepW7CtYypZ9pNwQ3LqbIq19c3YGYyGVKFhDdW3+wku1f8DshkAtz931XaG2shwptqejtGVbUGggrbvyRy6nTWhbJDCeRcLjMQxsoxavFWimfUoB5v9VcbxURaV+CLRvROFFn1KEhz07yQzfPW+UWz3cYrznAYHbRVykshY4I1z89azVzJZqvVrs7cN1qAt/J/eP+eWoBfCkDH54CPUyCViuFS76Lfq5lq6NdMHkc5+QNiU8fxG0xNqowatCfMSSNW8EMJeaO8/OiiTylyxqOyWp9AoBH18ECVApcXRy83gV0J4eaOJSmgfRXdMZHIxZgZlOmd3EtTvbihkg94npEaND3Ji0z8DMudMMuqrR7HwhiIGR/wvmIu/aNuDpHwyGr4mkP9uZW743F9Asf8188gW1cmlpQbSiW1NOucqpdwMu+UPYAg7og8vmHfVBlzLWnSXXpOhayPHIS7tTSigehR8UD13napndb10soOMJj2xMoabFkughUlDSIhlEuRkgUzM0JJhlJsjSx4Uewdlpppgj8BkLim5ggK31ZkKyiMa05sBWGgIuf/hdR4xPq60qii3LiteRC8QvE97Co5HcIud2a+JDSO7XGFzbv1DSx5ElJrRO1XBLU1y81x8Nqt/2vbfaLhfdHm+8le9+Xb7hOwvHjzvYHmi2i7X0n1xZHq1ME7KaW4Lq1hcE9Uy36NePuuMG6VsK9RYBIQn3aQPucVAEsaFObghxcDj2avlLHMSQr4HQe7k4QEl73Cds7OyrcXP+XpWg90Dv4ItJ9stquksfnUEBAJ973CZfbUSVnWWuKBn6PCLOcWEMGn9YU2VMSwQQuBwdMbr2WY9lnrzL584FctgQsoFbaSOFwg2mbW9BfKVDJHJ0veB2aWvuSQIQLvVj+8BHCKPJwyn2ojujImL9fMrrLE2jExWwpnf0ESgtYan95ujB6NZ4D1y3mRBz7bzr4c7yq5wJO5byDz455MWI3/Jjek8RwjVytvf1cv3WfwkQ2xaPITiLd94rMLbbv3rEZ50zr7fgPBoSZur5bjaA1yS0n/ZqQAEd6DcDAa45jNEu++2otwTUVa2Ca3E+FGa0Q39HGItyNEO+qct7AzuaK6i6HnyNjeDL0tmp6OY2R1l8t47nBb/w3Qgejh9hQAAA==" ConnectionId="15fb96bb-98cd-491d-b4a4-1dd1c295c65a" DisplayName="Image Classification" sap:VirtualizedContainerService.HintSize="452,424" sap2010:WorkflowViewState.IdRef="ConnectorActivity_3" UiPathActivityTypeId="705ba28e-14ae-33f1-aef3-b37cfbb826d8">
+            <isactr:ConnectorActivity.FieldObjects>
+              <isactr:FieldObject Name="_file" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="upr:IResource">[LocalResource.FromPath(in_TransactionItem.ToString)]</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="modelName" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">gpt-4o-2024-11-20</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="categories" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="scg:Dictionary(x:String, x:String)">[new System.Collections.Generic.Dictionary(Of System.String, System.String) From { { "가구", "침대, 식탁, 의자등 여러 가구" },{ "전자기기", "TV, 청소기, 세탁기등 여러 전자기기" } }]</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="image_type" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">File</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="image_url" Type="FieldArgument" />
+              <isactr:FieldObject Name="out_text" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <OutArgument x:TypeArguments="x:String">[str_classifyResult]</OutArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="description" Type="FieldArgument">
+                <isactr:FieldObject.Value>
+                  <InArgument x:TypeArguments="x:String">쇼핑몰의 여러 상품의 이미지</InArgument>
+                </isactr:FieldObject.Value>
+              </isactr:FieldObject>
+              <isactr:FieldObject Name="body" Type="FieldArgument" />
+            </isactr:ConnectorActivity.FieldObjects>
+          </isactr:ConnectorActivity>
+          <ui:DeserializeJson x:TypeArguments="njl:JObject" JsonSample="{x:Null}" Settings="{x:Null}" DisplayName="Deserialize JSON" sap:VirtualizedContainerService.HintSize="452,174" sap2010:WorkflowViewState.IdRef="DeserializeJson`1_1" JsonObject="[jsonObj_category]" JsonString="[str_classifyResult]" />
+          <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{in_TransactionItem.Name, &quot;적합&quot;, str_analyzeResult, jsonObj_category(&quot;category&quot;).ToString}]" DataTable="[io_dt_rightness]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="452,212" sap2010:WorkflowViewState.IdRef="AddDataRow_3" />
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="486,734" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If Condition="[str_analyzeResult.Contains(&quot;&lt;불량&gt;&quot;)]" sap:VirtualizedContainerService.HintSize="452,674" sap2010:WorkflowViewState.IdRef="If_3">
+            <If.Then>
+              <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="450,272" sap2010:WorkflowViewState.IdRef="Sequence_6">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{in_TransactionItem.Name, &quot;불량&quot;, str_analyzeResult}]" DataTable="[io_dt_leftness]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,212" sap2010:WorkflowViewState.IdRef="AddDataRow_2" />
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="450,272" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{in_TransactionItem.Name, &quot;&quot;, str_analyzeResult}]" DataTable="[io_dt_leftness]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,212" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+              </Sequence>
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Else>
+    </If>
+  </Sequence>
+</Activity>

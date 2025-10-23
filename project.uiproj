@@ -1,0 +1,6 @@
+{
+  "Name": "쇼핑몰 상품 이미지 분류기",
+  "ProjectType": "Process",
+  "Description": "주어진 이미지들을 분석하여 상품이미지로 쓰기 적합한 이미지들을 분류",
+  "MainFile": "Main.xaml"
+}
